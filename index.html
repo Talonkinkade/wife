@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Wife - With Love</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f5dc 0%, #e8dcc4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .frame {
+            background: linear-gradient(to bottom, #fdfcf7 0%, #f9f6ed 100%);
+            border: 20px solid #2c2416;
+            border-image: linear-gradient(135deg, #3d3223, #2c2416, #3d3223) 1;
+            box-shadow: 
+                0 0 0 3px #d4af37,
+                0 0 0 6px #2c2416,
+                0 20px 60px rgba(0, 0, 0, 0.3),
+                inset 0 0 30px rgba(212, 175, 55, 0.1);
+            padding: 50px 80px;
+            max-width: 1400px;
+            width: 100%;
+            position: relative;
+        }
+        
+        .frame::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            bottom: 30px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            pointer-events: none;
+        }
+        
+        .ornament-top, .ornament-bottom {
+            text-align: center;
+            color: #2c2416;
+            font-size: 32px;
+            opacity: 0.3;
+            margin: 20px 0;
+        }
+        
+        .content {
+            text-align: center;
+            color: #2c2416;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            line-height: 1.9;
+            margin: 30px 0;
+            font-weight: 400;
+        }
+        
+        .emphasis {
+            font-style: italic;
+            font-weight: 600;
+            color: #8b4513;
+        }
+        
+        .line {
+            display: inline;
+            margin: 0 10px 0 0;
+        }
+        
+        .line::after {
+            content: '';
+            display: block;
+            height: 15px;
+        }
+        
+        .dedication {
+            margin-top: 50px;
+            font-size: 20px;
+            font-style: italic;
+            opacity: 0.7;
+            cursor: pointer;
+        }
+        
+        @page {
+            size: landscape;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .frame {
+                box-shadow: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .frame {
+                padding: 40px 30px;
+                border-width: 12px;
+            }
+            .quote {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="frame">
+        <div class="ornament-top">❦</div>
+        
+        <div class="content">
+            <div class="quote">
+                <span class="line">She is my friend, my partner, my protector, <span class="emphasis">my wife</span>.</span>
+                <span class="line">I am her life, her love, her <span class="emphasis">husband</span>.</span>
+                <span class="line">She will be mine, faithful and true,</span>
+                <span class="line">to the last beat of <span class="emphasis">her heart</span>.</span>
+                <span class="line">I owe it to her to be worthy of such devotion.</span>
+            </div>
+            
+            <div class="dedication">
+                For my beloved wife<br>
+                With all my love<br>
+                <span style="font-size: 16px; opacity: 0.6;">October 2025</span>
+            </div>
+        </div>
+        
+        <div class="ornament-bottom">❦</div>
+    </div>
+    
+    <script>
+        // Make the quote gradually change color when hovering
+        const quote = document.querySelector('.quote');
+        quote.style.transition = 'all 0.3s ease';
+        
+        quote.addEventListener('mouseover', function() {
+            this.style.transform = 'scale(1.02)';
+            this.style.color = '#8b4513';
+        });
+        
+        quote.addEventListener('mouseout', function() {
+            this.style.transform = 'scale(1)';
+            this.style.color = '#2c2416';
+        });
+        
+        // Make ornaments change on click
+        const ornaments = document.querySelectorAll('.ornament-top, .ornament-bottom');
+        const symbols = ['❦', '❤️', '💕', '✨', '⚜️', '❧'];
+        let currentIndex = 0;
+        
+        ornaments.forEach(ornament => {
+            ornament.style.cursor = 'pointer';
+            ornament.addEventListener('click', function() {
+                currentIndex = (currentIndex + 1) % symbols.length;
+                this.textContent = symbols[currentIndex];
+                this.style.transition = 'transform 0.3s';
+                this.style.transform = 'rotate(360deg)';
+                setTimeout(() => {
+                    this.style.transform = 'rotate(0deg)';
+                }, 300);
+            });
+        });
+        
+        // Fade in effect when page loads
+        document.querySelector('.frame').style.opacity = '0';
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.querySelector('.frame').style.transition = 'opacity 2s ease-in';
+                document.querySelector('.frame').style.opacity = '1';
+            }, 100);
+        });
+        
+        // Hidden message when clicking dedication (Easter egg!)
+        document.querySelector('.dedication').addEventListener('click', function() {
+            this.innerHTML = 'I love you more every day<br>Forever yours<br><span style="font-size: 16px; opacity: 0.6;">❤️ Always ❤️</span>';
+            setTimeout(() => {
+                this.innerHTML = 'For my beloved wife<br>With all my love<br><span style="font-size: 16px; opacity: 0.6;">October 2025</span>';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
